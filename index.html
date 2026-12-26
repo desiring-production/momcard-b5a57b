@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="kit/trail.js"></script>
+<title>For Mami</title>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/dancing-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<style>
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk.woff2) format('woff2');font-weight:100 900}@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda.woff2) format('woff2')}@font-face{font-family:'Dancing Script';src:url(fonts/dancing-script.woff2) format('woff2')}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#7c3a26;color:#fbf0dd;font:500 16px/1.35 Hanken,-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+#hint{position:fixed;left:0;right:0;bottom:calc(38px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:18px;text-shadow:0 1px 10px #000a;opacity:0;pointer-events:none;transition:opacity .6s}.open #hint{opacity:1;transition-delay:1s}.used #hint{opacity:0;transition-delay:0s}
+/* The loading screen. Nothing in it moves by script. Lamps and bar only change opacity and transform, which the browser can animate while the page's code is busy. */
+#wait{position:fixed;inset:0;z-index:8;background:radial-gradient(120% 90% at 50% 38%,#c98e69,#8a452c 78%);pointer-events:none;transition:opacity .7s}.ready #wait{opacity:0}
+#wait>i{position:absolute;border-radius:50%;background:#ffe7c0;opacity:.05;transition:opacity .6s}#wait>i.on{opacity:.6}
+#load{position:absolute;left:50%;top:50%;width:216px;margin:-26px 0 0 -108px;text-align:center}#load p{margin:0 0 14px;font-size:17px}#load div{height:3px;border-radius:2px;background:#ffffff26;overflow:hidden}#load div i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#e2b06a,#fff0d6);transform:translateX(-100%);transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
+/*art*/
+#art{position:absolute;left:50%;bottom:calc(38% + 34px);width:min(336px,88vw);aspect-ratio:260/170;transform:translateX(-50%)}#art div{position:absolute;will-change:transform}#art svg{display:block;width:100%;height:100%;overflow:visible}
+#load{top:62%!important}@media(min-width:900px) and (min-height:700px){#art{width:440px}}
+#art .go,#art .sh,#art .tilt{inset:0}#art .go{transform:translateX(9%);animation:glide 4.4s ease-in-out infinite}
+#art .tilt{transform-origin:21% 66%;animation:tilt 4.4s ease-in-out infinite}#art .sh{animation:shade 4.4s ease-in-out infinite}
+@keyframes glide{0%,8%{transform:translateX(-7%)}42%,58%{transform:translateX(26%)}92%,100%{transform:translateX(-7%)}}
+@keyframes tilt{0%,8%{transform:translateY(-4%) rotate(-7deg)}14%,42%{transform:none}50%{transform:translateY(-6%) rotate(-10deg)}58%,92%{transform:none}96%{transform:translateY(-2%) rotate(-3deg)}100%{transform:translateY(-4%) rotate(-7deg)}}
+@keyframes shade{0%,8%{opacity:.6}14%,42%{opacity:1}50%{opacity:.5}58%,92%{opacity:1}}
+#art .pf{opacity:0;animation:puff 4.4s ease-out infinite}#art .p2{animation-delay:.22s}#art .p3{animation-delay:-2.2s}#art .p4{animation-delay:-1.98s}
+@keyframes puff{0%{opacity:0;transform:translate(0,30%) scale(.35)}6%{opacity:1}21%{opacity:.7;transform:translate(-8%,-95%) scale(1.05)}34%,100%{opacity:0;transform:translate(-4%,-170%) scale(1.35)}}
+#art .sk{opacity:0;animation:spark 4.4s ease-in-out infinite}#art .s1{animation-delay:-3.3s}#art .s2{animation-delay:-1.1s}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.2)}10%{opacity:1;transform:scale(1) rotate(25deg)}22%{opacity:0;transform:scale(.4) rotate(50deg)}}
+@media(prefers-reduced-motion:reduce){#art div{animation:none!important}}
+#art{transition:visibility 0s .7s}.ready #art{visibility:hidden}
+/*end art*/
+</style>
+</head>
+<body>
+<div id="wait" role="status"><div id="art" aria-hidden="true"><div class="base" style="left:0;top:58.8%;width:100%;height:41.1%"><svg viewBox="0 100 260 70"><ellipse cx="130" cy="156" rx="122" ry="9" fill="#5e2a1a" opacity=".22"/><rect x="8" y="150" width="244" height="11" rx="5.5" fill="#7a3a24"/><rect x="12" y="150" width="236" height="3" rx="1.5" fill="#a95a38"/><path d="M30 137h196q7 0 7 6.5t-7 6.5H30z" fill="#d9c09a"/><path d="M34 125H222q7 0 7 6t-7 6H34q-5-6 0-12z" fill="#ead7b5"/><path d="M34 135h189l5 2H32z" fill="#b99a73" opacity=".55"/><path d="M28 112H220q10 0 10 6.5t-10 6.5H28z" fill="#f8ebcf"/><path d="M28 112H220q7 0 9 3H28z" fill="#fff6e2"/><path d="M28 123h196l-3 2H28z" fill="#c9ac84" opacity=".6"/><path d="M196 112h9v13h-9zM210 112h4v13h-4z" fill="#b5593a"/><path d="M196 137h9v13h-9zM210 137h4v13h-4z" fill="#98472d"/><path d="M28 113l-9 1m9 4l-10 1m10 4l-9 1M30 139l-9 1m9 4l-10 1m10 3l-8 1" stroke="#ead7b5" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div><div class="sk s1" style="left:12.3%;top:57.6%;width:5%;height:7.6%"><svg viewBox="0 0 16 16"><path d="M8 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8z" fill="#fff8e6"/></svg></div><div class="sk s2" style="left:83.8%;top:56.5%;width:5.8%;height:8.8%"><svg viewBox="0 0 16 16"><path d="M8 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8z" fill="#fff8e6"/></svg></div><div class="go"><div class="sh"><svg viewBox="0 0 260 170"><ellipse cx="88" cy="113" rx="52" ry="4.5" fill="#7a4a2a" opacity=".28"/></svg></div><div class="tilt"><svg viewBox="0 0 260 170"><path d="M46 92C30 90 30 72 40 68S46 52 34 50" fill="none" stroke="#5e2a1a" stroke-width="3.5" stroke-linecap="round"/><rect x="41" y="86" width="12" height="13" rx="3" fill="#6d3020"/><path d="M60 82Q58 56 75 52l7 10q-9 3-8 20zM122 82q0-18-12-27l8-8q17 12 18 35z" fill="#c08a46"/><path d="M122 82q0-18-12-27l4-4q14 11 14 31z" fill="#e2b06a"/><rect x="66" y="44" width="58" height="17" rx="8.5" fill="#f3dfb8"/><path d="M67 55h56q-3 6-9 6H75q-6 0-8-6z" fill="#cfae7d"/><rect x="74" y="47" width="38" height="3.5" rx="1.75" fill="#fff8e8"/><path d="M50 101V88q0-11 13-11h50q30 2 45 24z" fill="#b5593a"/><path d="M50 101v-9q38 7 101 3l7 6z" fill="#8c3f29"/><path d="M57 85q3-5 9-5h44q19 1 31 10-19-5-39-5z" fill="#d67f58"/><circle cx="87" cy="91" r="6.5" fill="#e2b06a"/><circle cx="87" cy="91" r="3" fill="#fff0d6"/><path d="M87 91l3-4" stroke="#8c3f29" stroke-width="1.5"/><path d="M46 100h112q9 2 15 9-3 3-9 3H50q-4 0-4-4z" fill="#e2b06a"/><path d="M46 100h112q5 1 8 3H46z" fill="#ffe6b4"/><path d="M46 108h127q-3 4-9 4H50q-4 0-4-4z" fill="#a8763a"/></svg></div></div><div class="pf p1" style="left:0;top:51.2%;width:17.7%;height:20.3%"><svg viewBox="0 0 40 30"><g fill="#fff6e4"><circle cx="11" cy="18" r="8"/><circle cx="21" cy="12" r="10"/><circle cx="30" cy="19" r="7"/><circle cx="20" cy="21" r="8"/></g></svg></div><div class="pf p2" style="left:9.2%;top:44.7%;width:11.5%;height:13.2%"><svg viewBox="0 0 40 30"><g fill="#fff6e4"><circle cx="11" cy="18" r="8"/><circle cx="21" cy="12" r="10"/><circle cx="30" cy="19" r="7"/><circle cx="20" cy="21" r="8"/></g></svg></div><div class="pf p3" style="left:86.2%;top:51.2%;width:17.7%;height:20.3%"><svg viewBox="0 0 40 30"><g fill="#fff6e4"><circle cx="11" cy="18" r="8"/><circle cx="21" cy="12" r="10"/><circle cx="30" cy="19" r="7"/><circle cx="20" cy="21" r="8"/></g></svg></div><div class="pf p4" style="left:82.3%;top:43.5%;width:11.5%;height:13.2%"><svg viewBox="0 0 40 30"><g fill="#fff6e4"><circle cx="11" cy="18" r="8"/><circle cx="21" cy="12" r="10"/><circle cx="30" cy="19" r="7"/><circle cx="20" cy="21" r="8"/></g></svg></div></div><div id="load"><p>Ironing the linen</p><div><i></i></div></div></div>
+<script>
+// how far along it is. Each named step (mark() in app.js) has a share and the words for what comes next; every rest() in between creeps toward it
+{ const steps = { files: [14, 'Picking the flowers'], room: [20, 'Cutting the paper'], present: [30, 'Folding the corners'], box: [50, 'Curling the ribbon'], shaders: [97, 'Tying the bow'], ready: [100, 'Ready'] }, wait = document.querySelector('#wait'), bar = document.querySelector('#load i'), say = document.querySelector('#load p'), lamps = [];
+  for (let i = 0; i < 26; i++) { const e = document.createElement('i'), r = n => (Math.sin((i + 1) * n) * 1e4 % 1 + 1) % 1, d = .5 + r(7.3) * 1.6; e.style.cssText = `left:${r(3.1) * 100}%;top:${r(9.7) * 100}%;width:${d}vmax;height:${d}vmax;filter:blur(${r(5.9) * 3}px)`; wait.prepend(e); lamps.push(e); }
+  let at = 6, next = 14; const show = () => { bar.style.transform = `translateX(${at - 100}%)`; lamps.forEach((e, i) => e.classList.toggle('on', i < lamps.length * at / 96)); }; requestAnimationFrame(show);
+  window.loading = n => { if (!n) at += (next - at) * .09; else if (steps[n]) { at = Math.max(at, steps[n][0]); say.textContent = steps[n][1]; next = Object.values(steps).map(x => x[0]).find(x => x > at) ?? 100; } show(); }; }
+</script>
+<p id="hint">Tap the card</p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
